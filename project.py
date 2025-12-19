@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 ACCESS_TOKEN = os.getenv("MP_ACCESS_TOKEN")
 
-def verificar_api():
+def check_api():
     url = "https://api.mercadopago.com/v1/payments/search"
     headers = {"Authorization": f"Bearer {ACCESS_TOKEN}"}
     response = requests.get(url, headers=headers)
@@ -20,12 +20,6 @@ def verificar_api():
             hora = fecha_hora[1][:8]
             print ( fecha ,hora , "precio $", t["transaction_amount"], "titulo", t["description"])
             
-            
-""""
-    if response.status_code == 200:
-        return 200
-   else:
-        return response.status_code 
-"""  
 
-codigo = verificar_api()
+
+codigo = check_api()
