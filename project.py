@@ -20,6 +20,6 @@ def check_api():
             hora = fecha_hora[1][:8]
             print ( fecha ,hora , "precio $", t["transaction_amount"], "titulo", t["description"])
             
-
+"hola"
 
 codigo = check_api()
