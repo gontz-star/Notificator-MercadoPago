@@ -30,8 +30,24 @@ def verificar_api():
             transacciones_aprobadas.append (datosTransacciones)
             
     return transacciones_aprobadas
-    
-print(verificar_api())
+
+def guardar_transacciones(transacciones, archivo="transacciones_registradas.txt"):
+    # Leer las líneas que ya existen (si el archivo ya fue creado)
+    existentes = set()
+    if os.path.exists(archivo):
+        with open(archivo, "r", encoding="utf-8") as f:
+            existentes = set(linea.strip() for linea in f)
+
+    with open(archivo, "a", encoding="utf-8") as f:
+        for t in transacciones:
+            linea = f"{t['fecha']} {t['hora']} | ${t['precio']} | {t['titulo']}"
+            if linea not in existentes:
+                f.write(linea + "\n")
+                existentes.add(linea)
+
+aprobadas = verificar_api()
+guardar_transacciones(aprobadas)
+print(aprobadas)
 
 
 
